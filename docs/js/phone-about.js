@@ -16,12 +16,13 @@ class Phone {
     window.addEventListener('scroll', this.draw, { capture: true, passive: true });
     window.addEventListener('resize', this.draw);
     this.calm.addEventListener('change', this.draw);
+    this.menu();
     this.frame();
   }
   q(s) { return this.root.querySelector(s); }
   all(s) { return Array.from(this.root.querySelectorAll(s)); }
   c(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
-  wait() { this.g.classList.toggle('wait', this.g.classList.contains('held') || this.g.getBoundingClientRect().bottom < 160); }
+  wait() { this.g.classList.toggle('wait', !!this.open || this.g.classList.contains('held') || this.g.getBoundingClientRect().bottom < 160); }
   go(i) {
     this.at = (i + 5) % 5;
     this.all('.guest').forEach((e, k) => e.classList.toggle('on', k === this.at));
@@ -36,8 +37,24 @@ class Phone {
     const car = this.q('[data-lift]'), b = car.parentElement.getBoundingClientRect(), p = live ? this.c((vh * 0.9 - (b.bottom - car.offsetHeight)) / (vh * 0.5)) : 1, k = 1 - Math.pow(1 - p, 2);
     car.style.transform = 'translateX(' + (-(1 - k) * 112).toFixed(1) + '%)';
   }
+  menu() {
+    const b = this.q('[data-burger]'), sheet = this.q('[data-sheet]'), head = this.q('[data-nav]');
+    this.toggle = (on) => {
+      if (this.open === on) return;
+      this.open = on; this.root.classList.toggle('menu-open', on); sheet.inert = !on;
+      Array.from(this.root.children).forEach((e) => { if (e !== sheet && e !== head) e.inert = on; });
+      document.documentElement.style.overflow = on ? 'hidden' : '';
+      b.setAttribute('aria-expanded', String(on)); b.setAttribute('aria-label', on ? 'Close the menu' : 'Open the menu');
+      this.draw();
+    };
+    b.addEventListener('click', () => this.toggle(!this.open));
+    this.root.addEventListener('click', (e) => { if (this.open && e.target.closest('[data-sheet] a,.me')) this.toggle(false); });
+    this.esc = (e) => { if (e.key === 'Escape' && this.open) { this.toggle(false); b.focus(); } };
+    document.addEventListener('keydown', this.esc);
+  }
   nav(first) {
-    const n = this.q('[data-nav]'); let bg = first[0], fg = first[1];
+    const n = this.q('[data-nav]');
+    if (this.open) { n.style.setProperty('--nb', 'transparent'); n.style.setProperty('--nf', '#F7F4EE'); n.classList.add('lit'); return; } let bg = first[0], fg = first[1];
     this.all('[data-tone]').forEach((e) => { const b = e.getBoundingClientRect(); if (b.top <= 56 && b.bottom > 56) { bg = e.getAttribute('data-tone'); fg = bg === '#4B0D1C' || bg === '#26040D' ? '#F7F4EE' : '#4B0D1C'; } });
     n.style.setProperty('--nb', bg); n.style.setProperty('--nf', fg); n.classList.toggle('lit', fg !== '#4B0D1C');
   }

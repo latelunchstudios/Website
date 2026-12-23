@@ -6,6 +6,7 @@ class Phone {
     this.draw = () => { if (!this.raf) this.raf = requestAnimationFrame(() => { this.raf = 0; this.frame(); }); };
     window.addEventListener('scroll', this.draw, { capture: true, passive: true });
     this.calm.addEventListener('change', this.draw);
+    this.menu();
     this.size = () => { this.mm = null; this.draw(); };
     window.addEventListener('resize', this.size);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(this.size);
@@ -53,8 +54,24 @@ class Phone {
     ['pointerup', 'pointercancel'].forEach((k) => d.addEventListener(k, () => { held = false; }));
     run();
   }
+  menu() {
+    const b = this.q('[data-burger]'), sheet = this.q('[data-sheet]'), head = this.q('[data-nav]');
+    this.toggle = (on) => {
+      if (this.open === on) return;
+      this.open = on; this.root.classList.toggle('menu-open', on); sheet.inert = !on;
+      Array.from(this.root.children).forEach((e) => { if (e !== sheet && e !== head) e.inert = on; });
+      document.documentElement.style.overflow = on ? 'hidden' : '';
+      b.setAttribute('aria-expanded', String(on)); b.setAttribute('aria-label', on ? 'Close the menu' : 'Open the menu');
+      this.draw();
+    };
+    b.addEventListener('click', () => this.toggle(!this.open));
+    this.root.addEventListener('click', (e) => { if (this.open && e.target.closest('[data-sheet] a,.me')) this.toggle(false); });
+    this.esc = (e) => { if (e.key === 'Escape' && this.open) { this.toggle(false); b.focus(); } };
+    document.addEventListener('keydown', this.esc);
+  }
   nav(first) {
-    const n = this.q('[data-nav]'); let bg = first[0], fg = first[1];
+    const n = this.q('[data-nav]');
+    if (this.open) { n.style.setProperty('--nb', 'transparent'); n.style.setProperty('--nf', '#F7F4EE'); n.classList.add('lit'); return; } let bg = first[0], fg = first[1];
     this.all('[data-tone]').forEach((e) => { const b = e.getBoundingClientRect(); if (b.top <= 56 && b.bottom > 56) { bg = e.getAttribute('data-tone'); fg = bg === '#4B0D1C' || bg === '#26040D' ? '#F7F4EE' : '#4B0D1C'; } });
     n.style.setProperty('--nb', bg); n.style.setProperty('--nf', fg); n.classList.toggle('lit', fg !== '#4B0D1C');
   }
@@ -76,7 +93,7 @@ class Phone {
     }
     this.hp = p;
     this.nav(p > 0.88 ? ['#F7F4EE', '#4B0D1C'] : ['transparent', lit ? '#F7F4EE' : '#4B0D1C']);
-    this.q('[data-nav]').classList.toggle('off', p > 0.62 && p < 0.88);
+    this.q('[data-nav]').classList.toggle('off', !this.open && p > 0.62 && p < 0.88);
   }
   serve(s, vh, live) {
     const lemon = this.q('[data-lemon]'), body = this.q('[data-body]'), arm = this.q('[data-arm]'), hop = this.q('[data-hop]');

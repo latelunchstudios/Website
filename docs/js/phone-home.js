@@ -88,12 +88,13 @@ class Phone {
       this.q('[data-title]').style.transform = 'translateY(' + (this.io(this.span(p, 0.03, 0.5)) * 100).toFixed(2) + 'cqw)';
       this.q('[data-dark]').style.opacity = n.toFixed(3); this.q('[data-night]').style.opacity = n.toFixed(3);
       this.q('[data-stars]').style.opacity = this.span(p, 0.3, 0.52).toFixed(3); this.q('[data-glow]').style.opacity = this.span(p, 0.24, 0.5).toFixed(3);
-      this.all('[data-col]').forEach((e, i) => { e.style.transform = 'scaleY(' + this.out(this.span(p, 0.6 + (i * 5 % 6) * 0.018, 0.76 + (i * 5 % 6) * 0.018)).toFixed(4) + ')'; });
-      this.all('[data-col2]').forEach((e, i) => { e.style.transform = 'scaleY(' + this.out(this.span(p, 0.72 + (i * 5 % 6) * 0.014, 0.83 + (i * 5 % 6) * 0.014)).toFixed(4) + ')'; });
+      this.all('[data-col]').forEach((e, i) => { e.style.transform = 'scaleY(' + this.out(this.span(p, 0.58 + (i * 5 % 6) * 0.016, 0.72 + (i * 5 % 6) * 0.016)).toFixed(4) + ')'; });
+      this.all('[data-col2]').forEach((e, i) => { e.style.transform = 'scaleY(' + this.out(this.span(p, 0.68 + (i * 5 % 6) * 0.012, 0.78 + (i * 5 % 6) * 0.012)).toFixed(4) + ')'; });
     }
     this.hp = p;
-    this.nav(p > 0.88 ? ['#F7F4EE', '#4B0D1C'] : ['transparent', lit ? '#F7F4EE' : '#4B0D1C']);
-    this.q('[data-nav]').classList.toggle('off', !this.open && p > 0.62 && p < 0.88);
+    this.q('[data-who]').style.opacity = live ? this.span(p, 0.77, 0.84).toFixed(3) : 1;
+    this.nav(p > 0.8 ? ['#F7F4EE', '#4B0D1C'] : ['transparent', lit ? '#F7F4EE' : '#4B0D1C']);
+    this.q('[data-nav]').classList.toggle('off', !this.open && p > 0.6 && p < 0.8);
   }
   serve(s, vh, live) {
     const lemon = this.q('[data-lemon]'), body = this.q('[data-body]'), arm = this.q('[data-arm]'), hop = this.q('[data-hop]');

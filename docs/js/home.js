@@ -50,8 +50,8 @@ class Page {
     this.q('[data-candles]').style.opacity = this.span(p, 0.3, 0.62).toFixed(3);
     this.q('[data-sink]').style.transform = 'translateY(' + (this.io(this.span(p, 0.04, 0.6)) * 62).toFixed(2) + 'cqh)';
     this.q('header.pin').style.setProperty('--nav', n > 0.45 ? '#F7F4EE' : '#4B0D1C');
-    this.all('[data-col]').forEach((e, i) => { e.style.transform = 'scaleY(' + this.out(this.span(p, 0.68 + (i * 7 % 10) * 0.011, 0.86 + (i * 7 % 10) * 0.011)).toFixed(4) + ')'; });
-    this.all('[data-col2]').forEach((e, i) => { e.style.transform = 'scaleY(' + this.out(this.span(p, 0.8 + (i * 3 % 10) * 0.009, 0.91 + (i * 3 % 10) * 0.009)).toFixed(4) + ')'; });
+    this.all('[data-col]').forEach((e, i) => { e.style.transform = 'scaleY(' + this.out(this.span(p, 0.66 + (i * 7 % 10) * 0.009, 0.8 + (i * 7 % 10) * 0.009)).toFixed(4) + ')'; });
+    this.all('[data-col2]').forEach((e, i) => { e.style.transform = 'scaleY(' + this.out(this.span(p, 0.75 + (i * 3 % 10) * 0.007, 0.85 + (i * 3 % 10) * 0.007)).toFixed(4) + ')'; });
   }
   relax(p, live, w) {
     const go = this.out(this.span(p, 0, 0.55)), sway = p * 26;
@@ -119,7 +119,8 @@ class Page {
     });
   }
   bar(p, live) {
-    const bar = this.q('[data-bar]'), on = live && p > 0.965;
+    this.q('[data-intro]').style.opacity = live ? this.span(p, 0.83, 0.9).toFixed(3) : 1;
+    const bar = this.q('[data-bar]'), on = live && p > 0.9;
     bar.classList.toggle('on', on);
     if (!on) return;
     let k = '';

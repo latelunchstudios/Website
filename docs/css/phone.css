@@ -69,8 +69,8 @@ position:relative;overflow-x:clip;background:var(--cream);color:var(--red);font-
 
 /* 2. Who we are */
 .who{position:relative;z-index:2;background:var(--cream)}
-.live .who{margin-top:calc(var(--sv)*-42);background:none}.live .who .stripes{display:none}
-.who .in{padding-top:56px;padding-bottom:72px}
+.live .who{margin-top:calc(var(--sv)*-66);background:none}.live .who .stripes{display:none}
+.who .in{padding-top:52px;padding-bottom:72px}
 .who p{font-size:calc(var(--v)*8.9);line-height:1.12;letter-spacing:-.035em;font-weight:600;text-wrap:pretty}
 .who .go{margin-top:36px}.who .more{margin-top:10px}
 .who [data-w]{transition:opacity .3s linear}

@@ -1,0 +1,39 @@
+@font-face{font-family:'Bricolage Grotesque';src:url('../fonts/bricolage-grotesque.woff2') format('woff2');font-weight:200 800;font-display:swap}
+@font-face{font-family:Imbue;src:url('../fonts/imbue.woff2') format('woff2');font-weight:100 900;font-display:swap}
+body{margin:0}
+a{color:inherit}a:hover{color:inherit;text-decoration:underline}
+*{box-sizing:border-box}
+.hero{display:flex;flex-direction:column;min-height:clamp(640px,min(58vw,100svh),960px);transition:background-color .5s ease}
+.cards{display:grid;position:relative;z-index:2}.card{grid-area:1/1;display:flex;flex-direction:column;align-items:flex-start;gap:clamp(18px,1.9vw,28px)}.card h2 span{white-space:nowrap}
+.card[hidden]{display:flex;visibility:hidden}
+.pickline{order:1;margin-top:auto!important;position:relative;z-index:2}
+.tabs{order:2;position:relative;z-index:2}.tab{padding:0 18px;border-radius:24px;border:2px solid var(--nav);background:var(--bg);color:var(--nav)}.tab[aria-pressed=true]{background:var(--nav);color:var(--bg)}
+.room{order:3;position:absolute;inset:0;z-index:1;pointer-events:none}
+.scene{position:absolute;height:var(--h);right:var(--r);bottom:12%;visibility:hidden;transform-origin:50% 100%}.scene.on,.scene.out{visibility:visible}
+.scene.on{animation:up 1s cubic-bezier(.16,1,.3,1) both}.scene.out{animation:down .5s cubic-bezier(.5,0,.75,0) both}
+.scene[data-scene="0"].on{animation-name:boat;animation-duration:1.5s}.scene[data-scene="0"].out{animation-name:off}
+.scene[data-scene="1"].on{animation:hop .95s linear both}
+.scene[data-scene="4"].on{animation-name:drive;animation-duration:1.5s}.scene[data-scene="4"].out{animation-name:off}
+@keyframes up{from{translate:0 115%}to{translate:0 0}}
+@keyframes down{from{translate:0 0}to{translate:0 115%;visibility:hidden}}
+@keyframes off{from{translate:0 0}to{translate:120vw 0;visibility:hidden}}
+@keyframes boat{0%{translate:80vw 0;rotate:7deg}55%{rotate:-3.5deg}78%{rotate:1.6deg}100%{translate:0 0;rotate:0deg}}
+@keyframes drive{0%{translate:-120vw 0;rotate:-1.5deg}70%{rotate:1.4deg}100%{translate:0 0;rotate:0deg}}
+@keyframes hop{0%{translate:0 120%;animation-timing-function:cubic-bezier(.2,.8,.4,1)}52%{translate:0 -9%;scale:.97 1.03;animation-timing-function:cubic-bezier(.6,0,.9,.5)}76%{translate:0 0;scale:1.05 .94;animation-timing-function:ease-out}100%{translate:0 0;scale:1 1}}
+@keyframes lift{from{translate:0 46px;opacity:0}to{translate:0 0;opacity:1}}
+.card:not([hidden]) h2 span{animation:lift .75s cubic-bezier(.16,1,.3,1) .12s both}.card:not([hidden]) h2 span+span{animation-delay:.22s}.card:not([hidden]) p{animation:lift .75s cubic-bezier(.16,1,.3,1) .34s both}
+.tab{position:relative;overflow:hidden}.tab[aria-pressed=true]::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:5px;background:var(--bg);transform-origin:0 50%;animation:left 6s linear both}
+@keyframes left{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.held .tab::after,.away .tab::after{animation-play-state:paused!important}.held .tab::after{opacity:0}
+.away .spin,.away .sf{animation-play-state:paused}
+@media (hover:hover){.tabs:hover .tab::after{animation-play-state:paused}}.tabs:has(:focus-visible) .tab::after{animation-play-state:paused}
+.hold{width:44px;height:44px;border-radius:22px;border:2px solid var(--nav);background:var(--bg);color:var(--nav);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}.p2,.held .p1{display:none}.held .p2{display:inline}
+.sf{opacity:0}.sf1{opacity:1}@keyframes sf0{0%{opacity:0}10%{opacity:1}15%{opacity:0}17.5%{opacity:1}20%{opacity:0}22.5%{opacity:1}25%{opacity:0}40%{opacity:1}42.5%{opacity:0}45%{opacity:1}47.5%{opacity:0}65%{opacity:1}67.5%{opacity:0}70%{opacity:1}72.5%{opacity:0}75%{opacity:1}77.5%{opacity:0}80%{opacity:1}82.5%{opacity:0}100%{opacity:0}}.sf0{animation:sf0 4s step-end infinite}@keyframes sf1{0%{opacity:0}7.5%{opacity:1}10%{opacity:0}15%{opacity:1}17.5%{opacity:0}20%{opacity:1}22.5%{opacity:0}25%{opacity:1}30%{opacity:0}37.5%{opacity:1}40%{opacity:0}42.5%{opacity:1}45%{opacity:0}47.5%{opacity:1}50%{opacity:0}62.5%{opacity:1}65%{opacity:0}67.5%{opacity:1}70%{opacity:0}72.5%{opacity:1}75%{opacity:0}77.5%{opacity:1}80%{opacity:0}82.5%{opacity:1}85%{opacity:0}100%{opacity:0}}.sf1{animation:sf1 4s step-end infinite}@keyframes sf2{0%{opacity:0}5%{opacity:1}7.5%{opacity:0}30%{opacity:1}32.5%{opacity:0}35%{opacity:1}37.5%{opacity:0}50%{opacity:1}52.5%{opacity:0}85%{opacity:1}87.5%{opacity:0}100%{opacity:0}}.sf2{animation:sf2 4s step-end infinite}@keyframes sf3{0%{opacity:0}2.5%{opacity:1}5%{opacity:0}32.5%{opacity:1}35%{opacity:0}52.5%{opacity:1}55%{opacity:0}60%{opacity:1}62.5%{opacity:0}87.5%{opacity:1}90%{opacity:0}100%{opacity:0}}.sf3{animation:sf3 4s step-end infinite}@keyframes sf4{0%{opacity:1}2.5%{opacity:0}55%{opacity:1}60%{opacity:0}90%{opacity:1}100%{opacity:1}}.sf4{animation:sf4 4s step-end infinite}
+.scene img{position:absolute;max-width:none}.scene.djs{bottom:0}@keyframes spin{0%{transform:rotate(0)}56%{transform:rotate(300deg)}62%{transform:rotate(262deg)}68%{transform:rotate(306deg)}74%{transform:rotate(272deg)}80%{transform:rotate(312deg)}100%{transform:rotate(360deg)}}.spin{animation:spin 9s linear infinite}
+.bar{transform:translateY(-100%);visibility:hidden;transition:transform .4s cubic-bezier(.16,1,.3,1),visibility 0s .4s,background-color .25s ease}.bar.on{transform:none;visibility:visible;transition:transform .4s cubic-bezier(.16,1,.3,1),background-color .25s ease}
+.btn{transition:transform .18s ease}.btn:hover{transform:translate(4px,-3px);text-decoration:none}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid #4B0D1C;outline-offset:3px;box-shadow:0 0 0 3px #F7F4EE}
+@media (max-width:820px){.hero{min-height:0}.tabs{gap:8px!important}.tab{font-size:16px!important;padding:0 14px}.room{position:relative;inset:auto;height:min(96vw,520px)}.scene{height:var(--hp);right:50%;bottom:7%;transform:translateX(50%)}.scene.djs{bottom:-32px}}
+@media (max-width:380px){nav a{font-size:16px!important}nav{column-gap:10px!important}}
+@media (max-width:340px){nav a{font-size:14px!important}}
+@media (prefers-reduced-motion: reduce){.hero,.bar,.bar.on,.btn{transition:none}.spin,.sf,.scene.on,.card h2 span,.card p,.tab::after{animation:none!important}.scene.out{animation:none!important;visibility:hidden}.hold{display:none}}

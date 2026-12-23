@@ -26,15 +26,20 @@ class Phone {
     this.at = (i + 5) % 5;
     this.all('.guest').forEach((e, k) => e.classList.toggle('on', k === this.at));
     this.all('.guests .bars i').forEach((e, k) => { e.className = k < this.at ? 'past' : k === this.at ? 'now' : ''; });
-    this.g.style.setProperty('--bg', this.tones[this.at][0]); this.g.style.setProperty('--fg', this.tones[this.at][1]);
+    this.g.style.setProperty('--bg', this.tones[this.at][0]); this.g.style.setProperty('--fg', this.tones[this.at][1]); this.nav(this.tones[this.at]);
   }
   frame() {
     const vh = window.innerHeight, live = !this.calm.matches && vh <= 1400 && this.root.offsetHeight > vh * 2;
     this.root.classList.toggle('live', live);
-    this.wait();
+    this.wait(); this.nav(this.tones[this.at]);
     if (!live || this.q('[data-slot-p]').getBoundingClientRect().top < vh * 0.72) this.q('[data-paper]').classList.add('out');
     const car = this.q('[data-lift]'), b = car.parentElement.getBoundingClientRect(), p = live ? this.c((vh * 0.9 - (b.bottom - car.offsetHeight)) / (vh * 0.5)) : 1, k = 1 - Math.pow(1 - p, 2);
     car.style.transform = 'translateX(' + (-(1 - k) * 112).toFixed(1) + '%)';
+  }
+  nav(first) {
+    const n = this.q('[data-nav]'); let bg = first[0], fg = first[1];
+    this.all('[data-tone]').forEach((e) => { const b = e.getBoundingClientRect(); if (b.top <= 56 && b.bottom > 56) { bg = e.getAttribute('data-tone'); fg = bg === '#4B0D1C' || bg === '#26040D' ? '#F7F4EE' : '#4B0D1C'; } });
+    n.style.setProperty('--nb', bg); n.style.setProperty('--nf', fg); n.classList.toggle('lit', fg !== '#4B0D1C');
   }
 }
 

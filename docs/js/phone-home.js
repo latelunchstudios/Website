@@ -5,13 +5,12 @@ class Phone {
     this.words();
     this.draw = () => { if (!this.raf) this.raf = requestAnimationFrame(() => { this.raf = 0; this.frame(); }); };
     window.addEventListener('scroll', this.draw, { capture: true, passive: true });
-    window.addEventListener('resize', this.draw);
     this.calm.addEventListener('change', this.draw);
-    const plates = this.q('[data-plates]'), lemon = this.q('[data-track] img');
-    this.slide = () => { const p = this.c(plates.scrollLeft / Math.max(1, plates.scrollWidth - plates.clientWidth)); lemon.style.transform = 'translateX(' + (p * (lemon.parentElement.clientWidth - 30)).toFixed(1) + 'px) rotate(' + (p * 540).toFixed(0) + 'deg)'; this.q('[data-pie]').style.transform = 'rotate(' + (-110 + p * 110).toFixed(1) + 'deg)'; };
-    plates.addEventListener('scroll', this.slide, { passive: true });
+    this.size = () => { this.mm = null; this.draw(); };
+    window.addEventListener('resize', this.size);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(this.size);
     this.scratch();
-    this.frame(); this.slide();
+    this.frame();
   }
   q(s) { return this.root.querySelector(s); }
   all(s) { return Array.from(this.root.querySelectorAll(s)); }
@@ -24,14 +23,12 @@ class Phone {
   frame() {
     const vh = window.innerHeight, live = !this.calm.matches && vh <= 1400 && this.root.offsetHeight > vh * 2;
     this.root.classList.toggle('live', live);
-    const hero = this.q('[data-hero]').getBoundingClientRect();
-    if (hero.bottom > -50) {
-      const p = live ? this.c(-hero.top / Math.max(1, hero.height - vh)) : 0, n = this.c((p - 0.06) / 0.74), o = n.toFixed(3);
-      this.q('[data-dark]').style.opacity = o; this.q('[data-night]').style.opacity = o; this.q('[data-lit]').style.opacity = o;
-      this.q('[data-glow]').style.opacity = this.c((p - 0.35) / 0.4).toFixed(3); this.q('[data-stars]').style.opacity = this.c((p - 0.45) / 0.4).toFixed(3);
-      const mix = (a, b) => Math.round(a + (b - a) * this.c((n - 0.2) / 0.5));
-      this.q('[data-title]').style.color = 'rgb(' + mix(75, 247) + ',' + mix(13, 244) + ',' + mix(28, 238) + ')';
-    }
+    const goal = -this.root.getBoundingClientRect().top;
+    if (this.s === undefined || !live) this.s = goal;
+    this.s += (goal - this.s) * 0.18;
+    if (Math.abs(goal - this.s) < 0.4) this.s = goal; else this.draw();
+    this.hero(live, vh);
+    this.serve(this.s, vh, live);
     this.all('[data-w]').forEach((e) => { e.style.opacity = live && e.getBoundingClientRect().top > vh * 0.74 ? 0.18 : 1; });
     const rb = this.q('[data-relax]').getBoundingClientRect(), tin = this.q('[data-tin]');
     if (rb.top < vh * 1.3 && rb.bottom > -vh) {
@@ -55,6 +52,61 @@ class Phone {
     d.addEventListener('pointermove', (e) => { if (!held) return; v = (e.clientX - x) * 0.8; a += v; x = e.clientX; });
     ['pointerup', 'pointercancel'].forEach((k) => d.addEventListener(k, () => { held = false; }));
     run();
+  }
+  nav(first) {
+    const n = this.q('[data-nav]'); let bg = first[0], fg = first[1];
+    this.all('[data-tone]').forEach((e) => { const b = e.getBoundingClientRect(); if (b.top <= 56 && b.bottom > 56) { bg = e.getAttribute('data-tone'); fg = bg === '#4B0D1C' || bg === '#26040D' ? '#F7F4EE' : '#4B0D1C'; } });
+    n.style.setProperty('--nb', bg); n.style.setProperty('--nf', fg); n.classList.toggle('lit', fg !== '#4B0D1C');
+  }
+  span(p, a, b) { return this.c((p - a) / (b - a)); }
+  io(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+  out(t) { return 1 - Math.pow(1 - t, 3); }
+  hero(live, vh) {
+    const sec = this.q('[data-hero]'), run = Math.max(1, sec.offsetHeight - vh), p = live ? this.c(this.s / run) : 0;
+    const set = this.span(p, 0, 0.5), n = this.io(this.span(p, 0.08, 0.52)), lit = n > 0.45;
+    if (p < 1 || this.hp !== p) {
+      this.all('[data-stage]').forEach((e, i) => { e.style.transform = 'scale(' + (1 + p * [0.03, 0.03, 0.09][i]).toFixed(4) + ')'; });
+      const sun = this.q('[data-sun]');
+      sun.style.transform = 'translateY(' + (set * 205).toFixed(1) + '%) scale(' + (1 + set * 0.4).toFixed(3) + ')'; sun.style.backgroundColor = set > 0.45 ? '#EE5230' : '#FFE2A0';
+      this.q('[data-title]').style.transform = 'translateY(' + (this.io(this.span(p, 0.03, 0.5)) * 100).toFixed(2) + 'cqw)';
+      this.q('[data-dark]').style.opacity = n.toFixed(3); this.q('[data-night]').style.opacity = n.toFixed(3);
+      this.q('[data-stars]').style.opacity = this.span(p, 0.3, 0.52).toFixed(3); this.q('[data-glow]').style.opacity = this.span(p, 0.24, 0.5).toFixed(3);
+      this.all('[data-col]').forEach((e, i) => { e.style.transform = 'scaleY(' + this.out(this.span(p, 0.6 + (i * 5 % 6) * 0.018, 0.76 + (i * 5 % 6) * 0.018)).toFixed(4) + ')'; });
+      this.all('[data-col2]').forEach((e, i) => { e.style.transform = 'scaleY(' + this.out(this.span(p, 0.72 + (i * 5 % 6) * 0.014, 0.83 + (i * 5 % 6) * 0.014)).toFixed(4) + ')'; });
+    }
+    this.hp = p;
+    this.nav(p > 0.88 ? ['#F7F4EE', '#4B0D1C'] : ['transparent', lit ? '#F7F4EE' : '#4B0D1C']);
+    this.q('[data-nav]').classList.toggle('off', p > 0.62 && p < 0.88);
+  }
+  serve(s, vh, live) {
+    const lemon = this.q('[data-lemon]'), body = this.q('[data-body]'), arm = this.q('[data-arm]'), hop = this.q('[data-hop]');
+    if (!this.mm) {
+      const r = this.root.getBoundingClientRect(), sec = this.q('[data-menu]').getBoundingClientRect(), f = this.q('[data-server]').getBoundingClientRect(), ul = this.q('.list').getBoundingClientRect();
+      if (!f.width) return;
+      this.mm = { top: sec.top - r.top, w: sec.width, li: this.all('.list li').map((e) => e.getBoundingClientRect().top - sec.top).concat(ul.bottom - sec.top), x0: ul.left - sec.left, lw: ul.width, fx: f.left - sec.left, fy: f.top - sec.top, fw: f.width, fh: f.height, d: lemon.offsetWidth, h: lemon.offsetWidth * 1.14 };
+    }
+    const g = this.mm; if (s < g.top - vh * 1.5 || s > g.top + g.li[3] + vh) return;
+    const dish = this.all('[data-dish]'), hand = { x: g.fx + g.fw * 0.88, y: g.fy + g.fh * 0.055 };
+    const hit0 = g.top + g.fy + g.fh * 0.5 - vh * 0.5, toss0 = hit0 - vh * 0.3;
+    const lands = g.li.map((v, i) => ({ s: Math.max(hit0 + vh * (0.16 + 0.17 * i), g.top + v - vh * 0.72), x: g.x0 + g.lw * [0.3, 0.86, 0.5, 0.9][i], y: v - g.h / 2 }));
+    const t = live ? this.span(s, toss0, hit0) : 0, top = g.fh * 0.13;
+    const spin = (A, B) => { const k = g.fw / 363, r = (a) => a * Math.PI / 180, dx = 87 - 112, dy = 208 - 512; const ax = 112 + dx * Math.cos(r(A)) - dy * Math.sin(r(A)) - 217.8, ay = 512 + dx * Math.sin(r(A)) + dy * Math.cos(r(A)) - 1015.6; return { x: g.fx + (217.8 + ax * Math.cos(r(B)) - ay * Math.sin(r(B))) * k, y: g.fy + (1015.6 + ax * Math.sin(r(B)) + ay * Math.cos(r(B))) * k }; }, face = spin(24, 4);
+    let x = hand.x, y = hand.y, rot = 0, sq = 0;
+    if (s <= hit0 || !live) { const q = this.span(t, 0.3, 1); x = hand.x + (face.x - hand.x) * q * q; y = hand.y + (face.y - hand.y) * q * q - Math.sin(t * Math.PI) * top; rot = t * 300; }
+    else {
+      let a = { s: hit0, x: face.x, y: face.y }, hgt = vh * 0.04, k = 0;
+      while (k < lands.length && s > lands[k].s) { a = lands[k]; k++; hgt = vh * 0.13; }
+      const last = k >= lands.length, b = last ? { s: a.s + vh * 0.5, x: g.w * 1.2, y: a.y + 30 } : lands[k], q = this.c((s - a.s) / (b.s - a.s));
+      x = a.x + (b.x - a.x) * q; y = a.y + (b.y - a.y) * q - hgt * 4 * q * (1 - q); rot = 300 + (s - hit0) * 0.9; sq = k ? Math.max(0, 1 - Math.min(q, last ? 1 : 1 - q) * 14) : 0;
+    }
+    lemon.style.visibility = 'visible';
+    lemon.style.transform = 'translate(' + (x - g.d / 2).toFixed(1) + 'px,' + (y - g.h / 2 + sq * g.h * 0.12).toFixed(1) + 'px) scale(' + (1 + sq * 0.18).toFixed(3) + ',' + (1 - sq * 0.24).toFixed(3) + ') rotate(' + rot.toFixed(1) + 'deg)';
+    const wind = this.io(this.span(t, 0.1, 0.7)), swing = this.io(this.span(t, 0.76, 1)), back = live ? this.io(this.span(s, hit0 + vh * 0.12, hit0 + vh * 0.5)) : 0;
+    arm.style.transform = 'rotate(' + ((-7 * wind + 31 * swing) * (1 - back)).toFixed(2) + 'deg)';
+    body.style.transform = 'rotate(' + ((-3 * wind + 7 * swing) * (1 - back)).toFixed(2) + 'deg)';
+    let jump = 0;
+    lands.forEach((l, i) => { const n = live ? Math.max(0, 1 - Math.abs(s - l.s) / (vh * 0.07)) : 0; jump = Math.max(jump, n); if (dish[i]) dish[i].style.transform = 'translateY(' + (n * 12).toFixed(1) + 'px)'; });
+    hop.style.transform = 'translateY(' + (-Math.max(jump * 16, swing * (1 - back) * 22)).toFixed(1) + 'px)';
   }
 }
 

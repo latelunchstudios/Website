@@ -46,7 +46,7 @@ class Phone {
     const d = this.q('[data-disc]'); let a = 0, v = 0.35, held = false, x = 0;
     const run = () => {
       const b = d.getBoundingClientRect(), seen = b.top < window.innerHeight && b.bottom > 0;
-      if (seen && !this.calm.matches) { if (!held) { v += ((window.lateLunchPlaying ? 2 : 0.35) - v) * 0.03; a += v; } d.style.transform = 'rotate(' + a.toFixed(2) + 'deg)'; }
+      if (seen && !this.calm.matches) { if (!held) { v += (0.35 - v) * 0.03; a += v; } d.style.transform = 'rotate(' + a.toFixed(2) + 'deg)'; }
       this.turn = requestAnimationFrame(run);
     };
     d.addEventListener('pointerdown', (e) => { held = true; x = e.clientX; d.setPointerCapture(e.pointerId); });

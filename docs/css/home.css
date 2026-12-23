@@ -13,6 +13,7 @@ a{color:inherit}a:hover{color:inherit;text-decoration:underline}
 .singer{width:clamp(240px,29vw,420px)}#top [data-sun]{transition:background-color .6s ease}
 .live .relax{padding-top:40px!important;padding-bottom:30svh!important}
 .live .singer{width:min(29vw,35svh)}.live [data-howpin]{min-height:100svh;padding-top:104px!important;padding-bottom:52px!important}@media (min-width:821px){.live [data-howpin]{flex-wrap:nowrap!important}}
+@media (min-width:821px){[data-howpin] .copy{order:2;flex:0 1 700px!important}[data-howpin] .copy+div{order:1;margin:0 auto!important;padding:0 0 0 clamp(0px,4vw,60px)!important}}
 .dj{width:clamp(300px,42vw,600px)}.live .set{min-height:100svh;padding-top:84px!important}.live .dj{width:min(43vw,calc(80svh - 66px),700px)}@keyframes spin{0%{transform:rotate(0)}56%{transform:rotate(300deg)}62%{transform:rotate(262deg)}68%{transform:rotate(306deg)}74%{transform:rotate(272deg)}80%{transform:rotate(312deg)}100%{transform:rotate(360deg)}}.spin{animation:spin 9s linear infinite}
 .h1b{text-align:center;max-width:94vw}
 .nv,nav a{transition:color .3s ease}

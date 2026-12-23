@@ -42,4 +42,10 @@ class Page {
   }
 }
 
-new Page(document.querySelector('.root')).start();
+// The desktop site only runs on screens wider than a phone.
+const desk = new Page(document.querySelector('.root')), wide = window.matchMedia('(min-width: 821px)'), frame = desk.frame;
+desk.frame = function () { if (wide.matches) frame.call(this); };
+let open = false;
+const show = () => { if (!wide.matches) return; if (open) { desk.nd = null; desk.tick(); } else { open = true; desk.start(); } };
+wide.addEventListener('change', show);
+show();

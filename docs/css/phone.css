@@ -53,10 +53,10 @@ position:relative;overflow-x:clip;background:var(--cream);color:var(--red);font-
 .paint img,.glow{position:absolute}
 .paint .sky{left:0;top:0;width:100%;height:55.6%}
 .paint .front{left:0;bottom:0;width:100%;height:60.04%}
-.dark{position:absolute;inset:-40% 0 0;background:linear-gradient(#26040D 0,#2B0610 42%,#5A1426 60%,#7A2434 68%);opacity:0}
+.dark{position:absolute;inset:-40% 0 0;background:linear-gradient(#26040D 0,#2B0610 42%,#45091F 58%,#5C1230 68%);opacity:0}
 .sun{position:absolute;left:51.6%;top:41.2%;width:18%;aspect-ratio:1;border-radius:50%;background:#FFE2A0;box-shadow:0 0 60px 26px rgba(255,214,130,.55);transition:background-color .6s ease}
 .night{opacity:0}.glow{inset:0;opacity:0;mix-blend-mode:screen}
-.glow i{position:absolute;width:34%;aspect-ratio:1;margin:-17% 0 0 -17%;background:radial-gradient(circle,rgba(255,205,120,.6),rgba(255,150,60,.18) 30%,rgba(255,120,40,0) 66%);animation:flick 2.3s ease-in-out infinite}
+.glow i{position:absolute;width:26%;aspect-ratio:1;margin:-13% 0 0 -13%;background:radial-gradient(circle,rgba(255,205,120,.36),rgba(255,150,60,.11) 32%,rgba(255,120,40,0) 66%);animation:flick 3.4s ease-in-out infinite}
 .stars{position:absolute;left:0;right:0;top:0;height:46%;opacity:0;width:100%}
 .table-pin h1{position:absolute;left:0;right:0;top:max(68px,calc((100cqh - 97.2cqw + 58px - var(--v)*39)*.5));text-align:center;white-space:nowrap;color:var(--red)}
 .table-pin h1 .t{font-size:calc(var(--v)*28.8)}
@@ -65,7 +65,7 @@ position:relative;overflow-x:clip;background:var(--cream);color:var(--red);font-
 @keyframes enter{from{transform:translateY(46px)}to{transform:none}}
 .curtain{position:absolute;inset:0;pointer-events:none}
 .curtain i{position:absolute;bottom:0;height:100%;width:17%;transform:scaleY(0);transform-origin:50% 100%}
-@keyframes flick{0%,100%{opacity:1}40%{opacity:.82}55%{opacity:.97}75%{opacity:.78}}
+@keyframes flick{0%,100%{opacity:1}40%{opacity:.88}55%{opacity:.97}75%{opacity:.85}}
 
 /* 2. Who we are */
 .who{position:relative;z-index:2;background:var(--cream)}

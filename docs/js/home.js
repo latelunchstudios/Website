@@ -144,3 +144,8 @@ let open = false;
 const show = () => { if (!wide.matches) return; if (open) { desk.nd = null; desk.tick(); } else { open = true; desk.start(); } };
 wide.addEventListener('change', show);
 show();
+
+// "Enquire" opens the order form with that dish already picked.
+document.querySelectorAll('.root [data-order-for]').forEach((a) => a.addEventListener('click', () => {
+  try { sessionStorage.setItem('late-lunch-dish', a.dataset.orderFor); } catch (e) { /* the form opens with nothing picked */ }
+}));

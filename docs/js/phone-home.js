@@ -140,3 +140,8 @@ const begin = () => {
 };
 small.addEventListener('change', begin);
 begin();
+
+// "Enquire" opens the order form with that dish already picked.
+document.querySelectorAll('.phone [data-order-for]').forEach((a) => a.addEventListener('click', () => {
+  try { sessionStorage.setItem('late-lunch-dish', a.dataset.orderFor); } catch (e) { /* the form opens with nothing picked */ }
+}));

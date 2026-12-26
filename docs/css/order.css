@@ -59,9 +59,8 @@ input[type=text]:focus,textarea:focus,button:focus-visible,a:focus-visible{outli
 .done{display:flex;flex-direction:column;gap:32px;align-items:flex-start}
 .done h2{margin:0 0 14px;font-size:22px;font-weight:800;letter-spacing:-.03em}
 .done ol{margin:0;padding-left:24px;display:grid;gap:12px;font-size:19px;max-width:540px}
-.wall{position:relative;background:var(--blue);overflow:hidden;display:flex;flex-direction:column;align-items:center;border-bottom:40px solid var(--red)}
-.wall:not(.served){border-top:26px solid var(--red)}
-.ticket{position:relative;width:calc(100% - 48px);max-width:380px;margin:26px 0 40px;background:var(--cloth);padding:44px 26px 30px;box-shadow:0 18px 30px rgba(75,13,28,.22)}
+.wall{position:relative;background:var(--blue);overflow:hidden;display:flex;flex-direction:column;align-items:center}
+.ticket{position:relative;width:calc(100% - 48px);max-width:380px;margin:52px 0 40px;background:var(--cloth);padding:44px 26px 30px;box-shadow:0 18px 30px rgba(75,13,28,.22)}
 .ticket:before{content:"";position:absolute;top:-16px;left:50%;width:76px;height:34px;margin-left:-38px;background:var(--lemon)}
 .ticket h2{margin:0;font:300 44px/.9 Imbue,'Bodoni 72',Didot,serif;letter-spacing:-.02em;display:flex;justify-content:space-between;align-items:baseline;padding-bottom:14px;border-bottom:2px solid var(--red)}
 .ticket h2 span{font:600 16px/1 'Bricolage Grotesque','Helvetica Neue',Arial,sans-serif;letter-spacing:0}
@@ -69,11 +68,11 @@ input[type=text]:focus,textarea:focus,button:focus-visible,a:focus-visible{outli
 .ticket dl div{display:flex;gap:14px;padding:11px 0;border-bottom:1px dashed var(--edge)}
 .ticket dt{flex:0 0 82px;color:var(--soft)}
 .ticket dd{text-align:left;margin:0;flex:1;min-width:0;font-weight:600;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.pigeon{height:clamp(134px,16.3vw,235px);margin:auto 72px -6px auto;display:block}
+.pigeon{height:clamp(134px,16.3vw,235px);margin:auto 72px 0 auto;display:block}
 .waiter{display:none}
 .served{min-height:520px}
 .served .ticket,.served .pigeon{display:none}
 .served:before{content:"";position:absolute;left:50%;bottom:0;width:380px;height:380px;margin-left:-190px;border-radius:50%;background:var(--lemon)}
-.served .waiter{display:block;position:absolute;left:50%;bottom:-18px;height:88%;max-height:780px;transform:translateX(-42%)}
+.served .waiter{display:block;position:absolute;left:50%;bottom:0;height:88%;max-height:780px;transform:translateX(-42%)}
 @media (max-width:860px){.page{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}nav{display:none}.wall.early{display:none}.served{height:530px}}
 @media (prefers-reduced-motion:reduce){.btn{transition:none}}

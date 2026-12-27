@@ -116,8 +116,6 @@ position:relative;overflow-x:clip;background:var(--cream);color:var(--red);font-
 .diva>img,.diva>div{position:absolute}
 .diva .sh{left:-154.656%;top:97.132%;width:256.68%;height:29.254%}
 .diva .bd{left:0;top:0;width:100%;height:100%}
-.diva .mo{left:41.296%;top:16.061%;width:20.243%;height:9.178%;overflow:hidden}
-.diva .mo img{position:absolute;left:-4%;top:0;width:540%;height:100%}
 .diva .pg{left:74.291%;top:82.314%;width:24.494%;height:17.686%}
 .diva .nt{position:absolute;left:96%;top:9%;width:17%;opacity:0;animation:note 4s linear infinite}
 .live .song{height:calc(var(--sv)*330);padding:0}
@@ -132,7 +130,6 @@ position:relative;overflow-x:clip;background:var(--cream);color:var(--red);font-
 .live .song li.past{transform:translateY(-22px)}
 .live .diva{position:absolute;margin:0;right:calc(50% - var(--v)*22);bottom:3%;height:min(calc(100% - 330px),calc(var(--v)*108));height:min(calc(100% - 252px - min(var(--v)*31,var(--sv)*19)),calc(var(--v)*108))}
 @keyframes note{0%{opacity:0;transform:translate(0,0) rotate(-14deg) scale(.6)}8%{opacity:1}35%{transform:translate(70%,30%) rotate(10deg)}65%{transform:translate(170%,-20%) rotate(-8deg)}84%{opacity:1}100%{opacity:0;transform:translate(280%,-40%) rotate(10deg) scale(1.1)}}
-.phone .mouth{animation:sing 4s step-end infinite}
 
 /* 6. Then we dance */
 .awn{height:104px;margin-top:-1px;background:var(--red)}.awn svg{display:block}
@@ -226,7 +223,6 @@ position:relative;overflow-x:clip;background:var(--cream);color:var(--red);font-
 @media (max-height:600px){.guest p{font-size:17px;margin-top:10px}.guests .ask{min-height:44px;font-size:15.5px}.guest{top:109px}.guest .in{padding-top:6px}}
 @media (prefers-reduced-motion:reduce){.phone *,.phone{animation:none!important;transition:none!important}.stop{display:none!important}}
 
-@keyframes sing{0%{transform:translateX(-80%)}2.5%{transform:translateX(-60%)}5%{transform:translateX(-40%)}7.5%{transform:translateX(-20%)}10%{transform:translateX(0%)}15%{transform:translateX(-20%)}17.5%{transform:translateX(0%)}20%{transform:translateX(-20%)}22.5%{transform:translateX(0%)}25%{transform:translateX(-20%)}30%{transform:translateX(-40%)}32.5%{transform:translateX(-60%)}35%{transform:translateX(-40%)}37.5%{transform:translateX(-20%)}40%{transform:translateX(0%)}42.5%{transform:translateX(-20%)}45%{transform:translateX(0%)}47.5%{transform:translateX(-20%)}50%{transform:translateX(-40%)}52.5%{transform:translateX(-60%)}55%{transform:translateX(-80%)}60%{transform:translateX(-60%)}62.5%{transform:translateX(-20%)}65%{transform:translateX(0%)}67.5%{transform:translateX(-20%)}70%{transform:translateX(0%)}72.5%{transform:translateX(-20%)}75%{transform:translateX(0%)}77.5%{transform:translateX(-20%)}80%{transform:translateX(0%)}82.5%{transform:translateX(-20%)}85%{transform:translateX(-40%)}87.5%{transform:translateX(-60%)}90%{transform:translateX(-80%)}100%{transform:translateX(-80%)}}
 @keyframes turn{to{transform:rotate(360deg)}}
 .spin-p{animation:turn 14s linear infinite}
-@media (prefers-reduced-motion:reduce){.mouth,.spin-p{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.spin-p{animation:none!important}}

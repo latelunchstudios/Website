@@ -2,6 +2,9 @@ class Page {
   constructor(root) { this.root = root; }
   start() {
     this.mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    // she only starts singing once all five drawings have loaded, so none of them can blink out
+    const sf = Array.from(this.root.querySelectorAll('.sf')), ready = () => { if (sf.length && sf.every((i) => i.complete && i.naturalWidth > 1)) sf.forEach((i) => i.classList.add('sung')); };
+    sf.forEach((i) => i.addEventListener('load', ready)); ready();
     this.click = (e) => { const b = e.target.closest('[data-tab]'); if (b && this.root.contains(b)) { this.pick(+b.dataset.tab); return; }
       const h = e.target.closest('[data-hold]'); if (h) { const on = this.root.querySelector('#top').classList.toggle('held'); h.setAttribute('aria-pressed', String(on)); h.setAttribute('aria-label', on ? 'Play the guests' : 'Pause the guests'); this.root.querySelector('[data-cards]').setAttribute('aria-live', on ? 'polite' : 'off'); } };
     this.next = (e) => { if (e.animationName !== 'left') return; const t = Array.from(this.root.querySelectorAll('[data-tab]')).map((x) => +x.dataset.tab); this.pick(t[(t.indexOf(this.at) + 1) % t.length]); };

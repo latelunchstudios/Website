@@ -2,6 +2,9 @@ class Page {
   constructor(root) { this.root = root; }
   start() {
     this.mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    // she only starts singing once all five drawings have loaded, so none of them can blink out
+    const sf = Array.from(this.root.querySelectorAll('.sf')), ready = () => { if (sf.length && sf.every((i) => i.complete && i.naturalWidth > 1)) sf.forEach((i) => i.classList.add('sung')); };
+    sf.forEach((i) => i.addEventListener('load', ready)); ready();
     this.tick = () => { if (!this.raf) this.raf = requestAnimationFrame(() => { this.raf = 0; this.frame(); }); };
     this.resize = () => { this.nd = null; this.tick(); };
     window.addEventListener('scroll', this.tick, { capture: true, passive: true });

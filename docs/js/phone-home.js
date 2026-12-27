@@ -2,6 +2,9 @@ class Phone {
   constructor(root) { this.root = root; }
   start() {
     this.calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+    // she only starts singing once all five drawings have loaded, so none of them can blink out
+    const sf = Array.from(this.root.querySelectorAll('.sf')), ready = () => { if (sf.length && sf.every((i) => i.complete && i.naturalWidth > 1)) sf.forEach((i) => i.classList.add('sung')); };
+    sf.forEach((i) => i.addEventListener('load', ready)); ready();
     this.words();
     this.draw = () => { if (!this.raf) this.raf = requestAnimationFrame(() => { this.raf = 0; this.frame(); }); };
     window.addEventListener('scroll', this.draw, { capture: true, passive: true });

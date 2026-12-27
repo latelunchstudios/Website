@@ -6,11 +6,12 @@ form.noValidate = true; form.querySelector('[name=way]').checked = true;
 let at = 0, busy = false;
 const id = Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10); // so pressing send twice counts once
 
-const all = () => { const d = new FormData(form), v = Object.fromEntries([...d.entries()].map(([k, x]) => [k, String(x).trim()])); v.ready = d.getAll('ready').join(', '); return v; };
-const egp = (b) => (b && /^[\d\s.,-]+$/.test(b) ? b + ' EGP' : b);
+const own = () => $('#sell').value === 'Something else'; // then they write it themselves
+const all = () => { const d = new FormData(form), v = Object.fromEntries([...d.entries()].map(([k, x]) => [k, String(x).trim()])); v.ready = d.getAll('ready').join(', '); if (own()) v.sell = v.other; else v.other = ''; return v; };
 
 function ticket() {
-  const v = all(), rows = [['Brand', v.brand], ['Name', v.name], ['Answer on', v.reach && v.way + ', ' + v.reach], ['Sells', v.sell], ['Having', v.main], ['Language', v.lang], ['Ready', v.ready], ['When', [v.when, v.date].filter(Boolean).join(', ')], ['Budget', egp(v.budget)]];
+  $('#other-field').hidden = !own();
+  const v = all(), rows = [['Brand', v.brand], ['Name', v.name], ['Answer on', v.reach && v.way + ', ' + v.reach], ['Sells', v.sell], ['Having', v.main], ['Ready', v.ready]];
   root.querySelectorAll('#lines dd').forEach((d, i) => { d.textContent = rows[i][1] || ''; });
   $('#reach-label b').textContent = { WhatsApp: 'Your WhatsApp number', Instagram: 'Your Instagram name', Email: 'Your email' }[v.way];
 }
@@ -18,10 +19,10 @@ function show(n, focus) {
   at = n;
   steps.forEach((s, i) => { s.classList.toggle('off', i !== n); });
   root.querySelectorAll('.bars i').forEach((b, i) => b.classList.toggle('on', i <= n));
-  $('#count').textContent = $('#count2').textContent = n + 1 + ' of 5';
+  $('#count').textContent = $('#count2').textContent = n + 1 + ' of 3';
   $('#back').hidden = n === 0; $('#failed').hidden = true;
-  $('#next').textContent = n === 4 ? 'Send the order' : 'Next';
-  $('#wall').classList.toggle('early', n < 4);
+  $('#next').textContent = n === 2 ? 'Send the order' : 'Next';
+  $('#wall').classList.toggle('early', n < 2);
   if (focus) { root.scrollIntoView(); steps[n].querySelector('h1').focus({ preventScroll: true }); }
 }
 function oops(id, text) {
@@ -32,18 +33,18 @@ function oops(id, text) {
 function missing() {
   const v = all(), need = [
     [['name', 'We need a name to put on the order.'], ['brand', 'What is the brand called?'], ['reach', 'We need somewhere to send the quotation.']],
-    [['sell', 'One line about what you sell is enough.']], [['main', 'Pick one. “Not sure yet” counts.']], [], []][at];
+    [own() ? ['other', 'Write what you sell in a few words.'] : ['sell', 'Pick the closest one.']], [['main', 'Pick one. “Not sure yet” counts.']]][at];
   const bad = need.filter(([k, t]) => { const no = !v[k]; oops(k, no ? t : ''); return no; });
   if (!bad.length && at === 0 && v.way === 'Email' && !/^\S+@\S+\.\S+$/.test(v.reach)) { oops('reach', 'That email looks incomplete.'); bad.push(['reach']); }
   if (bad.length) (bad[0][0] === 'main' ? $('#mains input') : $('#' + bad[0][0])).focus();
   return bad.length > 0;
 }
 function letter() {
-  const v = all(), o = { 'Name': v.name, 'Brand': v.brand, 'Answer on': v.way + ', ' + v.reach, 'See it at': v.link, 'Sells': v.sell, 'Who buys': v.who, 'Not working': v.wrong, 'Having': v.main, 'Language': v.lang, 'Likes': v.like, 'Doesn’t want': v.avoid, 'Ready': v.ready, 'When': v.when, 'Date': v.date, 'Budget': egp(v.budget), 'Anything else': v.more };
+  const v = all(), o = { 'Name': v.name, 'Brand': v.brand, 'Answer on': v.way + ', ' + v.reach, 'See it at': v.link, 'Sells': v.sell, 'Who buys': v.who, 'Having': v.main, 'Ready': v.ready };
   return Object.fromEntries(Object.entries(o).filter(([, x]) => x));
 }
 async function send() {
-  const v = all(), order = letter(), subject = `New order: ${v.brand}, ${v.main}`;
+  const { other, ...v } = all(), order = letter(), subject = `New order: ${v.brand}, ${v.main}`;
   $('#by-mail').href = `mailto:${INBOX}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(Object.entries(order).map(([k, x]) => k + ': ' + x).join('\n'))}`;
   busy = true; $('#next').disabled = true; $('#next').textContent = 'Sending'; $('#failed').hidden = true;
   let ok = false;
@@ -51,7 +52,7 @@ async function send() {
     if (v._honey) ok = true; // a robot filled the hidden box
     else if (SEND) {
       // sent as plain text because Google's script links don't accept the browser's extra check for JSON
-      const r = await fetch(SEND, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ ...v, budget: egp(v.budget), id }), signal: AbortSignal.timeout(30000) });
+      const r = await fetch(SEND, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ ...v, id }), signal: AbortSignal.timeout(30000) });
       const j = await r.json(); ok = r.ok && j.success === true;
     }
   } catch { /* shown below */ }
@@ -62,7 +63,7 @@ async function send() {
   root.scrollIntoView(); $('#done h1').focus({ preventScroll: true });
 }
 
-form.addEventListener('submit', (e) => { e.preventDefault(); if (busy || missing()) return; if (at < 4) show(at + 1, true); else send(); });
+form.addEventListener('submit', (e) => { e.preventDefault(); if (busy || missing()) return; if (at < 2) show(at + 1, true); else send(); });
 $('#back').addEventListener('click', () => show(at - 1, true));
 form.addEventListener('input', (e) => {
   const n = e.target.name;

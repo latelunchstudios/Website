@@ -30,8 +30,21 @@ label b,legend{font-size:17px;font-weight:600}
 legend{padding:0;margin-bottom:10px;float:left;width:100%}
 legend+*{clear:both}
 small{font-size:inherit;font-weight:400;color:var(--soft)}
-input[type=text],textarea{width:100%;font:inherit;color:inherit;background:#fff;border:2px solid var(--edge);border-radius:0;padding:14px 16px;min-height:56px;-webkit-appearance:none;appearance:none}
-textarea{resize:vertical;display:block}
+input[type=text]{width:100%;font:inherit;color:inherit;background:#fff;border:2px solid var(--edge);border-radius:0;padding:14px 16px;min-height:56px;-webkit-appearance:none;appearance:none}
+select{width:100%;font:inherit;color:inherit;border:2px solid var(--edge);border-radius:0;padding:18px 60px 18px 20px;min-height:76px;font-size:23px;font-weight:600;letter-spacing:-.02em;-webkit-appearance:none;appearance:none;cursor:pointer;text-overflow:ellipsis;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='15' fill='none' stroke='%234B0D1C' stroke-width='4'%3E%3Cpath d='M2 2l10 10 10-10'/%3E%3C/svg%3E") no-repeat right 22px center}
+select:hover{border-color:var(--red)}
+select:has(option[value=""]:checked){color:#7E5560}
+select option{color:#4B0D1C}
+@supports (appearance:base-select){
+select,select::picker(select){appearance:base-select}
+select::picker-icon,select option::checkmark{display:none}
+select::picker(select){box-sizing:border-box;width:anchor-size(width);position-area:block-end span-inline-end;position-try-fallbacks:block-start span-inline-end;min-height:min(240px,100%);max-height:min(560px,100% - 14px);margin:6px 0;padding:0;border:2px solid #4B0D1C;border-radius:0;background:#fff;box-shadow:0 18px 30px rgba(75,13,28,.22);overflow:auto}
+select option{font:600 21px/1.2 'Bricolage Grotesque','Helvetica Neue',Arial,sans-serif;letter-spacing:-.02em;min-height:46px;padding:0 20px;display:flex;align-items:center;border-bottom:1px solid #D9C9CB;background:#fff;cursor:pointer}
+select option:last-child{border-bottom:0}
+select option[value=""]{display:none}
+select option:hover,select option:focus-visible{background:#86BCE6;outline:0}
+select option:checked{background:#4B0D1C;color:#F7F4EE}
+}
 ::placeholder{color:#7E5560;opacity:1}
 [aria-invalid=true]{border-color:#A3122F}
 .oops{margin:0;font-size:16px;font-weight:600;color:#A3122F}
@@ -44,7 +57,7 @@ textarea{resize:vertical;display:block}
 .mains b{font-size:25px;font-weight:800;letter-spacing:-.03em;line-height:1.05}
 label:has(input:checked){background:var(--red)!important;color:var(--cloth)}
 label:has(input:focus-visible){outline:3px solid var(--red);outline-offset:3px}
-input[type=text]:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+input[type=text]:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .note{margin:0;font-size:16px;color:var(--soft);max-width:560px}
 .buttons{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
 .btn{font:600 19px/1.2 'Bricolage Grotesque','Helvetica Neue',Arial,sans-serif;min-height:56px;padding:0 30px;border:0;border-radius:0;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer;background:var(--red);color:var(--cloth);transition:transform .18s ease}
@@ -60,7 +73,7 @@ input[type=text]:focus,textarea:focus,button:focus-visible,a:focus-visible{outli
 .done h2{margin:0 0 14px;font-size:22px;font-weight:800;letter-spacing:-.03em}
 .done ol{margin:0;padding-left:24px;display:grid;gap:12px;font-size:19px;max-width:540px}
 .wall{position:relative;background:var(--blue);overflow:hidden;display:flex;flex-direction:column;align-items:center}
-.ticket{position:relative;width:calc(100% - 48px);max-width:380px;margin:52px 0 40px;background:var(--cloth);padding:44px 26px 30px;box-shadow:0 18px 30px rgba(75,13,28,.22)}
+.ticket{position:relative;width:calc(100% - 48px);max-width:380px;margin:112px 0 40px;background:var(--cloth);padding:44px 26px 30px;box-shadow:0 18px 30px rgba(75,13,28,.22)}
 .ticket:before{content:"";position:absolute;top:-16px;left:50%;width:76px;height:34px;margin-left:-38px;background:var(--lemon)}
 .ticket h2{margin:0;font:300 44px/.9 Imbue,'Bodoni 72',Didot,serif;letter-spacing:-.02em;display:flex;justify-content:space-between;align-items:baseline;padding-bottom:14px;border-bottom:2px solid var(--red)}
 .ticket h2 span{font:600 16px/1 'Bricolage Grotesque','Helvetica Neue',Arial,sans-serif;letter-spacing:0}
@@ -74,5 +87,5 @@ input[type=text]:focus,textarea:focus,button:focus-visible,a:focus-visible{outli
 .served .ticket,.served .pigeon{display:none}
 .served:before{content:"";position:absolute;left:50%;bottom:0;width:380px;height:380px;margin-left:-190px;border-radius:50%;background:var(--lemon)}
 .served .waiter{display:block;position:absolute;left:50%;bottom:0;height:88%;max-height:780px;transform:translateX(-42%)}
-@media (max-width:860px){.page{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}nav{display:none}.wall.early{display:none}.served{height:530px}}
+@media (max-width:860px){.page{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}nav{display:none}.ticket{margin-top:52px}.wall.early{display:none}.served{height:530px}}
 @media (prefers-reduced-motion:reduce){.btn{transition:none}}
